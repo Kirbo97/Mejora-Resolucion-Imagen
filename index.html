@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">   <!-- Para usar la escritura latina -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mejora la nitidez de tus imágenes conservando sus dimensiones originales.">
+  <title>MejoraImagen — Restaurador de imágenes</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="shortcut icon" href="Kirbo.ico"/> <!-- Esta seccion es para colocar un icono que representa a toda la pagina en general -->
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span> RESTAURACIÓN DE IMÁGENES</a>
+    <span class="local-tag">Procesamiento en tu navegador</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h1>Recupera claridad.<br><span>Conserva tu imagen.</span></h1>
+      <p class="subtitle">Mejora la nitidez y reduce pequeñas imperfecciones sin cambiar el ancho ni el alto de tu imagen.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="upload-panel" id="dropZone">
+        <div class="upload-icon">↑</div>
+        <h2>Selecciona una imagen</h2>
+        <p>Arrastra y suelta aquí tu imagen o búscala en tu dispositivo.</p>
+        <label class="primary-button" for="fileInput">Elegir imagen</label>
+        <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp">
+        <small>Formatos admitidos: PNG, JPG y WEBP</small>
+      </div>
+
+      <div id="editor" class="editor hidden">
+        <div class="editor-head">
+          <div>
+            <h2>Editor de imagen</h2>
+            <p id="imageInfo" class="muted"></p>
+          </div>
+          <button id="resetBtn" class="secondary-button">Cargar otra</button>
+        </div>
+
+        <div class="compare-grid">
+          <article class="preview-card">
+            <div class="preview-title"><span>Original</span><span class="muted">Sin cambios</span></div>
+            <div class="image-stage"><img id="originalPreview" alt="Imagen original"></div>
+          </article>
+          <article class="preview-card">
+            <div class="preview-title"><span>Resultado</span><span class="good-label">Vista previa</span></div>
+            <div class="image-stage"><canvas id="resultCanvas"></canvas></div>
+          </article>
+        </div>
+
+        <div class="controls">
+          <div class="control-heading">
+            <div><h3>Ajustes de mejora</h3><p class="muted">Los cambios se aplican manteniendo las dimensiones originales.</p></div>
+            <button id="restoreDefaults" class="text-button">Restablecer ajustes</button>
+          </div>
+          <div class="control-row">
+            <label for="sharpness">Nitidez <output id="sharpnessValue">35%</output></label>
+            <input id="sharpness" type="range" min="0" max="100" value="35">
+          </div>
+          <div class="control-row">
+            <label for="denoise">Reducción de ruido <output id="denoiseValue">10%</output></label>
+            <input id="denoise" type="range" min="0" max="60" value="10">
+          </div>
+          <div class="actions">
+            <span id="status" class="muted" aria-live="polite">Listo para mejorar.</span>
+            <button id="downloadBtn" class="primary-button">Descargar imagen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>Sobre la calidad</strong>
+      <p>Este prototipo aplica ajustes de nitidez y suavizado directamente a los píxeles. No cambia las dimensiones ni redibuja deliberadamente los personajes. Si la imagen perdió detalles al reducirse, ningún filtro tradicional puede recuperarlos exactamente.</p>
+    </section>
+  </main>
+
+  <footer>MejoraImagen · Tus imágenes se procesan localmente en este navegador.</footer>
+  <script src="app.js"></script>
+</body>
+</html>
